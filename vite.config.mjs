@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         megafon: fileURLToPath(new URL('./megafon/index.html', import.meta.url)),
+        megafonEmployees: fileURLToPath(new URL('./megafon/employees/index.html', import.meta.url)),
       },
     },
   },

@@ -1,4 +1,5 @@
 export type AnalyticsEvent =
+  | 'employee_promo_copy'
   | 'sber_cta_click'
   | 'sber_city_change'
   | 'sber_transmission_change'

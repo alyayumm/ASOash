@@ -5,10 +5,11 @@ import { LegalLinks } from '../components/LegalLinks'
 import { trackEvent } from '../analytics'
 import { employerCities, type EmployerCity } from './employersData'
 import { formatEmployerPrice, getEmployerPrice, type EmployerCategory, type EmployerTransmission } from './employersPricing'
-import hero from '../assets/megafon/hero-megafon-desktop.webp'
+import hero from '../assets/megafon/hero-megafon-corrected.webp'
 import launch from '../assets/megafon/launch-kit-megafon.webp'
 import motorcycle from '../assets/megafon/category-a.webp'
 import car from '../assets/megafon/category-b-navy.webp'
+import { getMegafonEmployeeUrl, MEGAFON_PROMO_CODE } from './megafonProgramme'
 import './megafon.css'
 import './megafonTheme.css'
 
@@ -27,7 +28,7 @@ const benefits = [
 const faq = [
   ['Кто оплачивает обучение?', 'Компания может оплатить обучение сотрудников или сотрудники могут оплачивать его самостоятельно. Подберём удобный формат участия.'],
   ['Что нужно сделать HR?', 'Разместить готовое предложение в корпоративном канале. Материалы, оформление и сопровождение участников берём на себя.'],
-  ['Как сотрудники получат корпоративные условия?', 'После согласования программы передадим ссылку и инструкции. Порядок применения корпоративного промокода, если он используется, объяснит менеджер.'],
+  ['Как сотрудники получат корпоративные условия?', 'После согласования программы передадим ссылку и инструкции. Для сотрудников МегаФона действует промокод MEGATEAM. Его нужно назвать менеджеру при записи.'],
   ['Как работаем с оплатой и документами?', 'Можем работать с НДС и без НДС. Договор, оплату и порядок обмена документами, в том числе через ЭДО, согласуем с вашей бухгалтерией.'],
   ['В каких городах доступно обучение?', 'В Москве и Санкт-Петербурге. Конкретную программу и место обучения подберём при обращении.'],
   ['К кому сотрудники обращаются с вопросами?', 'По оформлению и началу обучения — к нашему менеджеру напрямую. HR не нужно координировать каждое обращение.'],
@@ -76,6 +77,8 @@ export default function MegafonPage() {
     trackEvent('sber_programme_select', { ...context, category: value })
     navigate('megafon-contact', `category-${value}`)
   }
+  const employeeUrl = getMegafonEmployeeUrl(city, transmission, payment)
+  const openEmployeePage = () => trackEvent('employee_offer_open', { ...context, source: 'megafon-b2b', promo: MEGAFON_PROMO_CODE })
   const copy = paymentCopy[payment]
 
   return <div className="megafon-offer">
@@ -92,7 +95,7 @@ export default function MegafonPage() {
     </div></header>
     <main id="megafon-main">
       <section className="megafon-hero" aria-labelledby="megafon-title">
-        <img className="megafon-hero-image" src={hero} width={1672} height={941} fetchPriority="high" alt="Представитель АСО и сотрудница компании у учебного автомобиля" />
+        <img className="megafon-hero-image" src={hero} width={1619} height={971} fetchPriority="high" alt="Представитель АСО и сотрудница компании у учебного автомобиля" />
         <div className="megafon-container megafon-hero-inner"><div className="megafon-hero-copy">
           <p className="megafon-kicker">Москва и Санкт-Петербург</p>
           <h1 id="megafon-title">Обучение вождению <span>для команды МегаФона</span></h1>
@@ -101,6 +104,7 @@ export default function MegafonPage() {
         </div></div>
       </section>
       <div className="megafon-container"><div className="megafon-facts">{facts.map(({icon: Icon, text}) => <div key={text}><Icon aria-hidden="true" /><strong>{text}</strong></div>)}</div></div>
+      <div className="megafon-container megafon-employee-signpost"><a href={employeeUrl} onClick={openEmployeePage}>Страница для сотрудников <ArrowRight size={18} aria-hidden="true" /></a><p>Передайте команде ссылку и промокод <strong>{MEGAFON_PROMO_CODE}</strong></p></div>
       <section className="megafon-section megafon-container megafon-benefits-section" id="megafon-benefits" aria-labelledby="megafon-benefits-title">
         <h2 id="megafon-benefits-title">Что получает МегаФон</h2>
         <div className="megafon-benefits">{benefits.map(({icon: Icon, title, text}) => <article key={title}><Icon aria-hidden="true" /><h3>{title}</h3><p>{text}</p></article>)}</div>
@@ -127,7 +131,7 @@ export default function MegafonPage() {
 
       <section className="megafon-section megafon-container" id="megafon-launch">
         <div className="megafon-launch-grid"><div className="megafon-launch-content"><h2>Запустим программу вместе</h2><p className="megafon-section-subtitle">Подготовку и сопровождение берём на себя. HR остаётся поделиться предложением с командой.</p>
-        <ol className="megafon-launch-steps">{[['Мы', 'Готовим материалы', 'Анонс, ссылку на предложение и инструкции для сотрудников. При наличии настроенной механики добавляем корпоративный промокод.'], ['Вы', 'Делитесь предложением', 'В корпоративном чате, рассылке или на внутреннем портале.'], ['Мы', 'Сопровождаем участников', 'Отвечаем на вопросы, помогаем с оформлением, документами и началом обучения.']].map(([owner, title, description]) => <li key={title}><span>{owner}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
+        <ol className="megafon-launch-steps">{[['Мы', 'Готовим материалы', 'Анонс, страницу с программами и инструкции для сотрудников. Корпоративный промокод — MEGATEAM.'], ['Вы', 'Делитесь предложением', 'В корпоративном чате, рассылке или на внутреннем портале.'], ['Мы', 'Сопровождаем участников', 'Отвечаем на вопросы, помогаем с оформлением, документами и началом обучения.']].map(([owner, title, description]) => <li key={title}><span>{owner}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
         <p className="megafon-launch-note">Сотрудники общаются с нашим менеджером напрямую. HR не нужно собирать заявки и пересылать документы.</p><button className="megafon-button" type="button" onClick={() => navigate('megafon-contact', 'launch')}>Обсудить запуск <ArrowRight size={16} aria-hidden="true" /></button></div><img src={launch} width={1448} height={1086} loading="lazy" alt="Материалы для запуска корпоративной программы" /></div>
         <div className="megafon-online"><div><p className="megafon-kicker">Для команды из разных офисов</p><h2>Расскажем об обучении онлайн</h2><p>Объясним условия программы и порядок оформления, ответим на вопросы сотрудников. Подключиться смогут коллеги из разных офисов и те, кто работает удалённо. Формат встречи согласуем с вами.</p></div><button className="megafon-button megafon-button--light" type="button" onClick={() => navigate('megafon-contact', 'online-meeting')}>Обсудить встречу для команды</button></div>
       </section>
