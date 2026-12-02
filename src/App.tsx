@@ -33,6 +33,7 @@ import type { Contacts, SystemArea } from './types'
 
 const CorporateTrainingPage = lazy(() => import('./pages/CorporateTrainingPage'))
 const EmployersPage = lazy(() => import('./pages/EmployersPage'))
+const MegafonPage = lazy(() => import('./pages/MegafonPage'))
 const LegalPage = lazy(() => import('./pages/LegalPage'))
 
 const navItems = [
@@ -316,6 +317,10 @@ function App() {
 
   if (new URLSearchParams(window.location.search).get('page') === 'corporate-training') {
     return <Suspense fallback={<main className="content-shell" aria-busy="true"><p>Загружаем страницу программы…</p></main>}><CorporateTrainingPage /></Suspense>
+  }
+
+  if (new URLSearchParams(window.location.search).get('page') === 'megafon' || (!new URLSearchParams(window.location.search).get('page') && /\/megafon\/?(?:index\.html)?$/.test(window.location.pathname))) {
+    return <Suspense fallback={<main className="content-shell" aria-busy="true"><p>Загружаем программу для МегаФона…</p></main>}><MegafonPage /></Suspense>
   }
 
   if (new URLSearchParams(window.location.search).get('page') === 'employers') {

@@ -1,0 +1,63 @@
+/* Append after the current corporate-offer stylesheet. Keep its DOM and layout. */
+.megafon-offer {
+  --megafon-ink: #132221;
+  --megafon-muted: #58666c;
+  --megafon-green: #008445;
+  --megafon-blue: #731982;
+  --megafon-brand-green: #00b956;
+  --megafon-purple: #731982;
+}
+.megafon-header-note { min-width: 145px; }
+.megafon-header-note strong,
+.megafon-header-phone svg,
+.megafon-nav-phone svg,
+.megafon-hero h1 span { color: #008445; }
+.megafon-offer .megafon-kicker { color: #006a3b; }
+.megafon-hero { background: #eaf3ee; }
+.megafon-offer .megafon-button,
+.megafon-segment button[aria-pressed="true"] {
+  background: linear-gradient(105deg, #008445, #0756a7 50%, #731982);
+  border-color: transparent;
+  color: #fff;
+}
+.megafon-offer .megafon-button:hover {
+  background: linear-gradient(105deg, #006b36, #064583 50%, #5c1469);
+}
+.megafon-offer .megafon-button--light {
+  color: #153431;
+  background: #fff;
+  border-color: #e0e9e3;
+}
+.megafon-offer .megafon-button--light:hover { background: #f0f8f3; }
+.megafon-facts,
+.megafon-payment-steps,
+.megafon-launch-grid,
+.megafon-contact {
+  background: linear-gradient(105deg, #e5f7ec, #edf2f7 55%, #f1e8f7);
+}
+.megafon-benefits article,
+.megafon-programme {
+  background: linear-gradient(135deg, #eef9f2, #f3eef8);
+  border-color: #dce8e2;
+}
+.megafon-benefits svg { color: #008445; }
+.megafon-benefits article:nth-child(even) svg { color: #731982; }
+.megafon-online {
+  background: linear-gradient(105deg, #dff4e8, #e8eff7 55%, #e8ddf1);
+}
+.megafon-payment { background: #f5f8f6; }
+.megafon-offer :is(button,a,summary):focus-visible {
+  outline-color: #731982;
+}
+/* Preserve the source breakpoints and mobile image order. */
+@media (max-width: 700px) {
+  .megafon-header-note { min-width: 0; }
+  .megafon-hero-copy { max-width: none; }
+}
+
+/* Apply the partner palette to the remaining source controls and icons. */
+.megafon-facts svg { color: #008445; }
+.megafon-transmission button[aria-pressed='true'],
+.megafon-payment-steps li > span,
+.megafon-launch-steps li > span { background: #e5f7ec; color: #006a3b; }
+.megafon-header-note strong, .megafon-header-phone svg, .megafon-nav-phone svg { color: #008445; }

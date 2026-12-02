@@ -1,4 +1,10 @@
 export type AnalyticsEvent =
+  | 'sber_cta_click'
+  | 'sber_city_change'
+  | 'sber_transmission_change'
+  | 'sber_payment_change'
+  | 'sber_programme_select'
+  | 'sber_contact_open'
   | 'employer_payment_view'
   | 'employer_tax_select'
   | 'employer_cta_click'
