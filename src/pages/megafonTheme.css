@@ -75,3 +75,24 @@
 }
 @media(max-width:980px) { .megafon-hero-image { aspect-ratio:1619/971; object-fit:contain; } }
 @media(max-width:700px) { .megafon-employee-signpost { padding-block:14px; gap:2px; } }
+
+.megafon-giveaway-section { padding-top:32px; padding-bottom:16px; }
+.megafon-giveaway { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center; gap:36px; padding:32px; border-radius:8px; background:linear-gradient(105deg,#eaf5ee,#f3eef8); }
+.megafon-giveaway-copy { min-width:0; }
+.megafon-giveaway-copy h2 { max-width:20ch; margin-bottom:20px; text-wrap:balance; }
+.megafon-giveaway-copy p { max-width:65ch; color:#455b59; font-size:16px; line-height:1.6; text-wrap:pretty; }
+.megafon-giveaway-copy p + p { margin-top:14px; }
+.megafon-giveaway-copy .megafon-button { margin-top:24px; }
+.megafon-giveaway-visual { min-width:0; margin:0; }
+.megafon-giveaway-visual img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; border-radius:8px; }
+.megafon-giveaway-visual figcaption { margin-top:12px; color:#5f216b; font-size:14px; line-height:1.5; text-align:center; }
+@media(max-width:980px) {
+  .megafon-giveaway { gap:24px; padding:24px; }
+  .megafon-giveaway-copy h2 { font-size:30px; }
+}
+@media(max-width:700px) {
+  .megafon-giveaway-section { padding-top:24px; }
+  .megafon-giveaway { grid-template-columns:1fr; gap:28px; padding:24px 20px; }
+  .megafon-giveaway-copy h2 { font-size:28px; }
+  .megafon-giveaway-copy .megafon-button { width:100%; }
+}

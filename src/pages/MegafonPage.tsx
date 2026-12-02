@@ -6,6 +6,7 @@ import { trackEvent } from '../analytics'
 import { employerCities, type EmployerCity } from './employersData'
 import { formatEmployerPrice, getEmployerPrice, type EmployerCategory, type EmployerTransmission } from './employersPricing'
 import hero from '../assets/megafon/hero-megafon-corrected.webp'
+import giveaway from '../assets/megafon/giveaway-megafon.webp'
 import launch from '../assets/megafon/launch-kit-megafon.webp'
 import motorcycle from '../assets/megafon/category-a.webp'
 import car from '../assets/megafon/category-b-navy.webp'
@@ -108,6 +109,21 @@ export default function MegafonPage() {
       <section className="megafon-section megafon-container megafon-benefits-section" id="megafon-benefits" aria-labelledby="megafon-benefits-title">
         <h2 id="megafon-benefits-title">Что получает МегаФон</h2>
         <div className="megafon-benefits">{benefits.map(({icon: Icon, title, text}) => <article key={title}><Icon aria-hidden="true" /><h3>{title}</h3><p>{text}</p></article>)}</div>
+      </section>
+
+      <section className="megafon-section megafon-container megafon-giveaway-section" id="megafon-giveaway" aria-labelledby="megafon-giveaway-title">
+        <div className="megafon-giveaway">
+          <div className="megafon-giveaway-copy">
+            <h2 id="megafon-giveaway-title">Начнём с подарка вашей команде</h2>
+            <p>К запуску партнёрской программы разыграем обучение вождению в АСО среди ваших сотрудников. Одного победителя выберем случайным образом — обучение ему подарит АСО.</p>
+            <p>Подготовим анонс, организуем сбор заявок в Telegram и свяжемся с победителем. Вам останется поделиться готовым предложением в корпоративном чате или на внутреннем портале.</p>
+            <button className="megafon-button" type="button" onClick={() => navigate('megafon-contact', 'giveaway-launch')}>Обсудить запуск розыгрыша <ArrowRight size={17} aria-hidden="true" /></button>
+          </div>
+          <figure className="megafon-giveaway-visual">
+            <img src={giveaway} width={1448} height={1086} loading="lazy" alt="Подарочный сертификат на обучение вождению в АСО для команды МегаФона" />
+            <figcaption>Подарок к запуску программы от АСО</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section className="megafon-section megafon-container" id="megafon-programmes" aria-labelledby="megafon-programmes-title">
